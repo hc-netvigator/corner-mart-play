@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Corner Mart · 10.6</title>
+		<title>Corner Mart · 10.7</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -173,14 +173,84 @@ html, body, #canvas { touch-action: none; overscroll-behavior: none; }
 })();
 		</script>
 
+		<style>
+#shop-name {
+	box-sizing: border-box; width: min(92vw, 420px); border: 0; border-radius: 20px;
+	background: #fff6df; color: #153f39; padding: 20px; font: 600 16px system-ui, sans-serif;
+	box-shadow: 0 8px 30px #10272444; max-height: 94dvh; touch-action: pan-y;
+}
+#shop-name::backdrop { background: #0c2724ad; }
+#shop-name label { display: flex; align-items: center; justify-content: space-between; font-size: 21px; }
+#shop-name small { color: #466b61; font-size: 14px; }
+#shop-name input {
+	display:block; width:100%; box-sizing:border-box; border:2px solid #18796a; background: white;
+	color:inherit; margin: 14px 0; padding:12px; border-radius:12px; font:inherit; font-size:19px;
+	touch-action: manipulation;
+}
+#shop-name div {display: flex; gap: 10px;}
+#shop-name button {
+	font:inherit; min-height:46px; flex: 1; border: none; border-radius:12px;
+	background:#e9dfca; color:#173f3b;
+}
+#shop-name button[type=submit] {flex: 1.6; background: #127566; color: white;}
+#shop-name button:disabled {opacity:.5;}
+@media(max-height:240px) {
+	#shop-name {padding:9px 14px;}
+	#shop-name input {margin:5px 0; padding:7px;}
+	#shop-name label {font-size:16px;}
+}
+		</style>
+		<dialog id="shop-name">
+			<form>
+				<label for="shop-words"><span>Shop name</span><small></small></label>
+				<input id="shop-words" maxlength="18" required autocomplete="off" enterkeyhint="done" autofocus>
+				<div><button type="button">Cancel</button><button type="submit">Save name</button></div>
+			</form>
+		</dialog>
+		<script>
+(() => {
+	const dialog = document.getElementById('shop-name');
+	const field = dialog.querySelector('input');
+	const [cancel, save] = dialog.querySelectorAll('button');
+	let done;
+	field.oninput = () => {
+		dialog.querySelector('small').textContent = field.value.length + ' / 18';
+		save.disabled = !field.value.trim();
+	};
+	window.cornerMartNames = {
+		edit(name, lang, callback) {
+			done = callback;
+			dialog.querySelector('span').textContent = lang ? '店名' : 'Shop name';
+			cancel.textContent = lang ? '取消' : 'Cancel';
+			save.textContent = lang ? '儲存店名' : 'Save name';
+			field.value = name;
+			field.oninput();
+			dialog.showModal();
+			field.focus();
+			field.select();
+		}
+	};
+	cancel.onclick = () => dialog.close();
+	dialog.onclose = () => { done = null; document.getElementById('canvas').focus(); };
+	dialog.querySelector('form').onsubmit = event => {
+		event.preventDefault();
+		if (!field.value.trim()) return;
+		const apply = done;
+		dialog.close();
+		apply(field.value.trim());
+	};
+	for (const type of ['keydown','keyup','keypress']) dialog.addEventListener(type, e => e.stopPropagation());
+})();
+		</script>
+
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8481564,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11561336,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // Keep the virtual pack path stable while fetching this release on returning phones.
 const preloadGameFile = engine.preloadFile.bind(engine);
-engine.preloadFile = (file, path) => preloadGameFile(file === 'index.pck' ? 'index.pck?v=10.6' : file, path);
+engine.preloadFile = (file, path) => preloadGameFile(file === 'index.pck' ? 'index.pck?v=10.7' : file, path);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
