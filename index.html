@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Corner Mart · 10.5</title>
+		<title>Corner Mart · 10.6</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -109,14 +109,78 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<style>
+html, body, #canvas { touch-action: none; overscroll-behavior: none; }
+#canvas { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#turn[hidden], #wide[hidden] { display: none; }
+#turn {
+	position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+	align-items: center; justify-content: center; text-align: center;
+	padding: 24px; background: radial-gradient(ellipse at 50% 40%, #23645a, #103c38 75%);
+	font: 500 16px/1.5 system-ui, sans-serif; color: #fff6dc;
+}
+#turn b { font-size: 14px; text-transform: uppercase; letter-spacing: .18em; color: #ffcf56; }
+#turn svg { margin: 24px auto; flex-shrink: 0; }
+#turn h1 { font-size: clamp(22px, 6.5vw, 32px); margin: 0; }
+#turn p { margin: 12px auto 0; max-width: 18em; color: #d1eee1; }
+#wide { font: inherit; font-weight: 750; padding: 13px 24px; margin-top: 24px; color: #173f3b;
+	background: #ffcf56; border-radius: 16px; border: 0; box-shadow: 0 4px 0 #c68834; }
+		</style>
+		<section id="turn" hidden>
+			<b>Corner Mart</b>
+			<svg viewBox="0 0 160 132" width="156" aria-hidden="true" fill="none" stroke="#ffcf56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M32 74V16Q32 8 40 8H81Q89 8 89 16V46" opacity=".35" stroke-dasharray="6 9"/>
+				<path d="M104 10Q134 13 140 44L148 29M140 44L122 37"/>
+				<rect x="13" y="58" width="134" height="68" rx="12" fill="#153f39" stroke="#fff6dc"/>
+				<path d="M135 85V99" stroke="#fff6dc"/>
+				<path d="M59 89V110H97V89" fill="#ffdf8c" stroke="none"/>
+				<path d="M66 110V96H75V110M81 96H92V104H81Z" fill="#20554c" stroke="none"/>
+				<path d="M60 74H96L103 86Q103 96 93 90Q86 96 78 90Q70 96 62 90Q53 95 53 86Z" fill="#ef7953" stroke="none"/>
+				<path d="M68 74L64 91H72L74 74M83 74L84 91H92L89 74" stroke="none" fill="#fff1d8"/>
+			</svg>
+			<h1 id="rotate-title">Turn your phone sideways</h1>
+			<p id="rotate-tip">Unlock screen rotation if needed. Play resumes in landscape.</p>
+			<button id="wide" hidden>Play full screen</button>
+		</section>
+		<script>
+(() => {
+	const cover = document.getElementById('turn');
+	const wide = document.getElementById('wide');
+	const touch = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
+	window.cornerMartPortrait = () => touch && innerHeight > innerWidth;
+	const chinese = navigator.language.startsWith('zh');
+	if (chinese) {
+		document.getElementById('rotate-title').textContent = '請將手機橫放';
+		document.getElementById('rotate-tip').textContent = '如有需要，請先解除螢幕旋轉鎖定。轉到橫向畫面後，遊戲會自動繼續。';
+		wide.textContent = '全螢幕遊玩';
+	}
+	const update = () => {
+		cover.hidden = !window.cornerMartPortrait();
+		wide.hidden = !document.fullscreenEnabled || !!document.fullscreenElement;
+	};
+	wide.onclick = async () => {
+		try {
+			await document.documentElement.requestFullscreen();
+			await screen.orientation.lock('landscape');
+		} catch {
+			// Physical rotation still works when orientation locking is unavailable.
+			wide.hidden = true;
+		}
+	};
+	addEventListener('resize', update);
+	document.addEventListener('fullscreenchange', update);
+	update();
+})();
+		</script>
+
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8477372,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8481564,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // Keep the virtual pack path stable while fetching this release on returning phones.
 const preloadGameFile = engine.preloadFile.bind(engine);
-engine.preloadFile = (file, path) => preloadGameFile(file === 'index.pck' ? 'index.pck?v=10.5' : file, path);
+engine.preloadFile = (file, path) => preloadGameFile(file === 'index.pck' ? 'index.pck?v=10.6' : file, path);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
