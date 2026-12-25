@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Corner Mart · 10.8</title>
+		<title>Corner Mart · 10.9</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -245,12 +245,12 @@ html, body, #canvas { touch-action: none; overscroll-behavior: none; }
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11579704,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11611236,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 // Keep the virtual pack path stable while fetching this release on returning phones.
 const preloadGameFile = engine.preloadFile.bind(engine);
-engine.preloadFile = (file, path) => preloadGameFile(file === 'index.pck' ? 'index.pck?v=10.8' : file, path);
+engine.preloadFile = (file, path) => preloadGameFile(file === 'index.pck' ? 'index.pck?v=10.9' : file, path);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
