@@ -1,3 +1,3 @@
-# Corner Mart — Build 10.34
-Fresh meals, bakery and compact hot-food displays; nine fresh products; three Japanese décor items with gameplay effects; time-of-day demand and fresh-food closing waste. An update to Build 10.33, preserving save namespace.
+# Corner Mart — Build 10.35
+Free storage-shelf relocation, simplified toolbar, interactive hourly customer charts and portraits, Operation Info, rare staff, pinned inventory navigation, manager-only ordering, and five-star Café reveal. Existing save namespace retained.
 Play: https://hc-netvigator.github.io/corner-mart-play/
