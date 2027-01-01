@@ -1,6 +1,7 @@
-# Corner Mart — Build 10.54
-[Play Corner Mart](https://hc-netvigator.github.io/corner-mart-play/?v=10.54)
+# Corner Mart · Build 10.55
 
-[Separate test shop](https://hc-netvigator.github.io/corner-mart-play/?v=10.54&test=1) — isolated save, configurable stars and cash.
+Playable Godot Web build: https://hc-netvigator.github.io/corner-mart-play/?v=10.55
 
-Includes the supermarket progression, selectable neighbourhoods and rents, modern Café equipment and order/pickup flow, updated customer and street visuals, the residential diorama, and original Gemini-generated instrumental background music edited into a looping game track. Existing saved games supported.
+Separate test save and controls: https://hc-netvigator.github.io/corner-mart-play/?v=10.55&test=1
+
+Build 10.55 improves WebGL responsiveness through adaptive graphics quality, cached scenery, lighter imported meshes and five distinct residential house designs. It restores visible shop cutaway side walls and corrects misplaced signage. The 10.54 original Gemini soundtrack and prior gameplay are retained. Normal and test saves remain isolated.
